@@ -4,12 +4,13 @@ const { hashPassword } = require("../utils/password");
 const { sanitizeUser, sanitizeUsers } = require("../utils/response");
 
 exports.createUser = asyncHandler(async (req, res) => {
-  const type = ["general", "wave", "super"].includes(req.body.type) ? req.body.type : "general";
+  const type = ["general", "wave", "super"].includes(req.body.type)
+    ? req.body.type
+    : "general";
   const user = await User.create({
     ...req.body,
     email: req.body.email?.toLowerCase(),
     type,
-    isAdmin: type === "super",
     pwd: hashPassword(req.body.pwd),
   });
 
