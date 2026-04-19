@@ -121,6 +121,13 @@ Program fields:
 Program GET responses include:
 
 - `pendingRegistrationCount`
+- when a valid `super` token is sent, responses also include `registrations`
+- each registration entry includes the populated `userId` summary with `userId`, `name`, `phone`, and `studentId`
+
+User fields include:
+
+- `studentId` for student accounts
+- empty string when no student number exists
 
 ### Registration
 

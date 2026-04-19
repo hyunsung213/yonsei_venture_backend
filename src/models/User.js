@@ -39,6 +39,11 @@ const userSchema = new mongoose.Schema(
       default: "general",
       enum: ["general", "wave", "super"],
     },
+    studentId: {
+      type: String,
+      trim: true,
+      default: "",
+    },
   },
   modelOptions,
 );

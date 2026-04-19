@@ -43,6 +43,7 @@ const run = async () => {
   users.wave = await upsertUser("wave@yonseiventure.test", {
     name: "Wave User",
     phone: "010-2222-2222",
+    studentId: "20250001",
     pwd: hashPassword("test1234"),
     isSocial: false,
     type: "wave",
@@ -51,6 +52,7 @@ const run = async () => {
   users.general = await upsertUser("general@yonseiventure.test", {
     name: "General User",
     phone: "010-3333-3333",
+    studentId: "20240001",
     pwd: hashPassword("test1234"),
     isSocial: false,
     type: "general",
@@ -59,6 +61,7 @@ const run = async () => {
   users.extraA = await upsertUser("extra-a@yonseiventure.test", {
     name: "Extra User A",
     phone: "010-4444-4444",
+    studentId: "20240002",
     pwd: hashPassword("test1234"),
     isSocial: false,
     type: "general",
@@ -67,6 +70,7 @@ const run = async () => {
   users.extraB = await upsertUser("extra-b@yonseiventure.test", {
     name: "Extra User B",
     phone: "010-5555-5555",
+    studentId: "20250002",
     pwd: hashPassword("test1234"),
     isSocial: false,
     type: "wave",
@@ -92,6 +96,7 @@ const run = async () => {
       const leader = await upsertUser(leaderEmail, {
         name: `${definition.prefix} Leader ${index}`,
         phone: makePhone(4100 + i * 20 + index, 1100 + index),
+        studentId: `${definition.userType === "general" ? "2024" : "2025"}${String(i + 1).padStart(2, "0")}${String(index).padStart(2, "0")}1`,
         pwd: hashPassword("test1234"),
         isSocial: false,
         type: definition.userType,
@@ -100,6 +105,7 @@ const run = async () => {
       const member = await upsertUser(memberEmail, {
         name: `${definition.prefix} Member ${index}`,
         phone: makePhone(5100 + i * 20 + index, 2100 + index),
+        studentId: `${definition.userType === "general" ? "2024" : "2025"}${String(i + 1).padStart(2, "0")}${String(index).padStart(2, "0")}2`,
         pwd: hashPassword("test1234"),
         isSocial: false,
         type: definition.userType,
