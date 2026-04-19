@@ -31,13 +31,13 @@ const buildProgramPayload = (req) => {
   return payload;
 };
 
-const attachPendingRegistrationCounts = async (programs) => {
+const attachRegistrationCounts = async (programs) => {
   const ids = programs.map((program) => program._id);
   const counts = await Registration.aggregate([
     {
       $match: {
         programId: { $in: ids },
-        status: "pending",
+        status: "approved",
       },
     },
     {
@@ -57,7 +57,7 @@ const attachPendingRegistrationCounts = async (programs) => {
     const json = program.toJSON();
     return {
       ...json,
-      pendingRegistrationCount: countMap[json.id] || 0,
+      registrationCount: countMap[json.id] || 0,
     };
   });
 };
@@ -69,7 +69,7 @@ exports.createProgram = asyncHandler(async (req, res) => {
 
 exports.getPrograms = asyncHandler(async (_req, res) => {
   const programs = await Program.find().sort({ createdAt: -1 });
-  res.status(200).json(await attachPendingRegistrationCounts(programs));
+  res.status(200).json(await attachRegistrationCounts(programs));
 });
 
 exports.getProgramById = asyncHandler(async (req, res) => {
@@ -79,15 +79,19 @@ exports.getProgramById = asyncHandler(async (req, res) => {
     return res.status(404).json({ message: "Program not found." });
   }
 
-  const [programWithPendingCount] = await attachPendingRegistrationCounts([program]);
-  res.status(200).json(programWithPendingCount);
+  const [programWithCount] = await attachRegistrationCounts([program]);
+  res.status(200).json(programWithCount);
 });
 
 exports.updateProgram = asyncHandler(async (req, res) => {
-  const program = await Program.findByIdAndUpdate(req.params.id, buildProgramPayload(req), {
-    new: true,
-    runValidators: true,
-  });
+  const program = await Program.findByIdAndUpdate(
+    req.params.id,
+    buildProgramPayload(req),
+    {
+      new: true,
+      runValidators: true,
+    },
+  );
 
   if (!program) {
     return res.status(404).json({ message: "Program not found." });
